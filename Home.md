@@ -1,7 +1,8 @@
 # Container/Overlay
 leverage overlayfs with lxd containers
 
-## Under construction.
+### WORK IN PROGRESS; ROUGH DRAFT
+Will likely malfunction on your system. Happy tinkering!
 
 ___
 
@@ -13,6 +14,13 @@ For now, it simply calls the `lxc` client and `sudo mount` to take care of the o
 lxd cannot distinguish between normal and overlaid containers.
 
 > usage: cor action|help [containerName|topic]
+
+
+1. [Gains](#gains)
+2. [Goals](#goals)
+3. [OverlayFS](#overlayfs)
+4. [Base-system](#base-system)
+5. [Empty](#empty)
 
 ___
 
@@ -51,7 +59,7 @@ The base-system built by `Container/Overlay` is conveniently called `base`. Can'
 It's a normal lxd container. You can interact with it as you would any other;
 - lxc start base
 - lxc exec base /bin/bash
--	update system, install tools, etc
+-	# update system, install tools, etc
 - etc ..
 
 The base-system's rootfs is used as the `lower/` directory, so changes made to the `base` container will be reflected in every overlay-enabled container -- as long as the container in question has not made a local copy, thus storing it in the `upper/` directory.
