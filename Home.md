@@ -1,12 +1,4 @@
 # Container/Overlay
-leverage overlayfs with lxd containers
-
-### WORK IN PROGRESS; ROUGH DRAFT
-Will likely malfunction on your system. Happy tinkering!
-
-___
-
-## Container/Overlay
 `Container/Overlay` builds a `base` container and leverages `overlayfs` to re-use the base-system's `rootfs` for additional containers. Changes respective to this [read-only] rootfs (`/lower`) will be stored seperately, in a configurable directory (`/upper`) 
 
 For now, it simply calls the `lxc` client and `sudo mount` to take care of the overlay - so can be used alongside your existing environment.
