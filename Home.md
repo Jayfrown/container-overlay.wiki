@@ -8,8 +8,8 @@ lxd cannot distinguish between normal and overlaid containers.
 
 1. [Gains](#gains)
 2. [Goals](#goals)
-3. [OverlayFS](#overlayfs)
-4. [Base-system](#base-system)
+3. [Base-system](#base-system)
+4. [OverlayFS](#overlayfs)
 5. [Empty](#empty)
 
 ___
