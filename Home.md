@@ -33,22 +33,23 @@ ___
 
 ___
 ## OverlayFS
-`OverlayFS` merges a containers `/upper` directory - which contains its persistent storage - with the base system's rootfs (`/lower`). The result is mounted at `/merged`, which is used as the containers rootfs.  
+`OverlayFS` merges a container's `/upper` directory - which contains its persistent storage - with the base system's rootfs (`/lower`). The result is mounted at `/merged`, which is used as the containers rootfs.  
 Changes made under `/merged` will be persistently stored under `/upper`.
 
-`OverlayFS` is efficient with in-memory file caches. Every `read()` on any `/merged` where the end-result is a file from `/lower`, the file is loaded in memory once. Multiple containers doing a `read()` on the same file in `/lower` will result in a single file in memory, which will be referenced by all other containers - unless overwritten in `/upper`.
+`OverlayFS` is efficient with in-memory file caches. Every `read()` on any `/merged` where the end-result is a file from `/lower`, the file is loaded into memory once. Multiple containers doing a `read()` on the same file in `/lower` will result in a single file in memory, which will be referenced by all containers - unless explicitly overwritten in `/upper`.
 
 ___
 ## Base-system
-The base-system built by `Container/Overlay` is conveniently called `base`. Can't miss it.
+The base-system built by `Container/Overlay` is conveniently called `base`. Can't miss it.  
 It's a normal lxd container. You can interact with it as you would any other;
 - lxc start base
 - lxc exec base /bin/bash
--	# update system, install tools, etc
+-	update system, install tools, etc
 - etc ..
 
-The base-system's rootfs is used as the `lower/` directory, so changes made to the `base` container will be reflected in every overlay-enabled container -- as long as the container in question has not made a local copy, thus storing it in the `upper/` directory.
+The base-system's rootfs is used as the `/lower` directory, so changes made to the `base` container will be reflected in every overlay-enabled container -- as long as the container in question has not made a local copy, thus storing it in the `/upper` directory.
 
 ___
 ## Empty
-That leaves one more default container. called `empty`. As you'd guess, it's empty. It serves a single purpose - to be copied around without having to copy an entire rootfs.
+That leaves one more default container. called `empty`. As you'd guess, it's empty.  
+It serves a single purpose - to be copied around without having to copy an entire rootfs.
